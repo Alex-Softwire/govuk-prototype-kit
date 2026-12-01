@@ -2,6 +2,220 @@
 
 ## Unreleased
 
+## v14.0.4 (Fix release)
+
+You can find [how to update to the latest version](https://prototype-kit.service.gov.uk/update-to-latest-version/) in our documentation.
+
+### Fixes
+
+#### Prevent traversal and session tampering from URLs
+
+We've fixed a vulnerability that allowed path traversing and session tampering using the prototype's URLs.
+
+- [2769: Release 14.0.4](https://github.com/alphagov/govuk-prototype-kit/pull/2769) – Thanks @elken for reporting the issue.
+
+## v14.0.3 (Fix release)
+
+You can find [how to update to the latest version](https://prototype-kit.service.gov.uk/update-to-latest-version/) in our documentation.
+
+
+### Dependency updates
+
+- [2757: Bumped body-parser, follow-redirects, qs and undici](https://github.com/alphagov/govuk-prototype-kit/pull/2757)
+- [2759: Bump express from 5.2.1 to 5.3.0](https://github.com/alphagov/govuk-prototype-kit/pull/2759)
+- [2760: Bump govuk-frontend from 6.5.1 to 6.6.0](https://github.com/alphagov/govuk-prototype-kit/pull/2760)
+- [2763: Bump sass from 1.105.1 to 1.106.1](https://github.com/alphagov/govuk-prototype-kit/pull/2763)
+
+## v14.0.2 (Fix release)
+
+You can find [how to update to the latest version](https://prototype-kit.service.gov.uk/update-to-latest-version/) in our documentation.
+
+
+### Fixes
+
+- [2755: Fix nested keys parsing in query string](https://github.com/alphagov/govuk-prototype-kit/pull/2755) - thanks to @adamsilver for reporting the issues and the NHS digital service manual team for the solution.
+
+## v14.0.1 (Fix release)
+
+You can find [how to update to the latest version](https://prototype-kit.service.gov.uk/update-to-latest-version/) in our documentation.
+
+
+### Fixes
+
+- [#2745: Remove import of error pages CSS from prototype stylesheet](https://github.com/alphagov/govuk-prototype-kit/pull/2745) - thanks to @markhobson for reporting the issue. 
+
+## v14.0.0 (Breaking release)
+
+You can find [how to update to the latest version](https://prototype-kit.service.gov.uk/update-to-latest-version/) in our documentation.
+
+
+### Breaking changes
+
+#### Update Node.js
+
+You can no longer run the GOV.UK Prototype Kit on earlier versions of Node.js than version 22. These versions are no longer maintained, which means they no longer get security fixes.
+
+If you currently use an earlier version of Node.js, you'll need to update it before you update your prototype. We recommend you update to the [latest LTS (long-term support) version of Node.js](https://nodejs.org/en/about/previous-releases).
+
+See our guidance on [getting started with the Prototype Kit](https://prototype-kit.service.gov.uk/install/getting-started/) for installation guides for your operating system.
+
+- [#2578: Bump supported Node version](https://github.com/alphagov/govuk-prototype-kit/pull/2578)
+
+#### Make sure your custom routes still work
+
+We've updated Express, the web server used by the Prototype Kit, to version 5.
+
+If your prototype uses [custom routes](https://prototype-kit.service.gov.uk/docs/create-routes), see the guidance on [upgrading to Express v5](https://expressjs.com/en/guide/migrating-5/) to check whether you need to make any changes to your routes’ custom code.
+
+- [#2577: Update Express to version 5](https://github.com/alphagov/govuk-prototype-kit/pull/2577)
+
+#### Make sure any pagination or task lists look correct
+
+If your prototype uses pagination or a task list, check that these look correct after updating.
+
+If not, your prototype may be using outdated CSS we’ve removed from the kit. Update your prototype to use the
+[Pagination](https://design-system.service.gov.uk/components/pagination/) and [Task list](https://design-system.service.gov.uk/components/task-list/) components from the GOV.UK Design System.
+
+- [#2586: Remove legacy pattern stylesheets](https://github.com/alphagov/govuk-prototype-kit/pull/2586)
+
+#### Make sure any start pages or mainstream guides look correct
+
+If your prototype includes pages that use the 'Start' or 'Mainstream guide' format, check that these look correct after updating.
+
+If not, install the 'Common Templates' plugin. You can do this by installing it from your [prototype's management page](http://localhost:3000/manage-prototype/plugins).
+
+- [#2586: Remove legacy pattern stylesheets](https://github.com/alphagov/govuk-prototype-kit/pull/2586)
+
+### New features
+
+#### We've changed how the kit's dependencies are installed
+
+We now use [npm's `bundleDependencies` option](https://docs.npmjs.com/cli/v8/configuring-npm/package-json#bundledependencies) to avoid unknowingly installing later versions of the Prototype Kit dependencies when installing your prototype.
+
+This helps protect against supply chain attacks, where someone adds malicious code to a later version of a package that the Kit depends on, which could then be installed on your machine.
+
+- [#2584: Bundle dependencies instead of shrinkwrapping](https://github.com/alphagov/govuk-prototype-kit/pull/2584)
+
+#### MOJ Frontend is available as a plugin
+
+You can now install [MOJ Frontend](https://github.com/ministryofjustice/moj-frontend) from your [prototype's management page](http://localhost:3000/manage-prototype/plugins) in your browser. This lets you use MOJ Design System components in your prototype.
+
+- [#2478: Add MOJ Frontend to known-plugins.json](https://github.com/alphagov/govuk-prototype-kit/pull/2478)
+
+#### Use `pkg:` URLs in Sass
+
+You can now use [`pkg:` URLs](https://sass-lang.com/blog/announcing-pkg-importers/) in your Prototype's Sass code or include Sass libraries that use `pkg:` URLs.
+
+- [#2669: Add support for `pkg:` URLs in Sass](https://github.com/alphagov/govuk-prototype-kit/pull/2669)
+
+### Fixes
+
+- [#2678: Remove deprecated @govuk-prototype-kit/task-list known plugin](https://github.com/alphagov/govuk-prototype-kit/pull/2678)
+- [#2683: Remove unnecessary rebrand configuration from new Prototypes](https://github.com/alphagov/govuk-prototype-kit/pull/2683)
+
+### Dependency updates
+
+- [#2593: Replace dotenv with Node's built-in .env support](https://github.com/alphagov/govuk-prototype-kit/pull/2593)
+- [#2601: Bump tar-stream from 3.1.7 to 3.2.1](https://github.com/alphagov/govuk-prototype-kit/pull/2601)
+- [#2602: Bump semver from 7.7.2 to 7.8.5](https://github.com/alphagov/govuk-prototype-kit/pull/2602)
+- [#2605: Bump csrf-csrf from 2.3.0 to 4.0.3](https://github.com/alphagov/govuk-prototype-kit/pull/2605)
+- [#2606: Bump nodemon from 3.0.3 to 3.1.14](https://github.com/alphagov/govuk-prototype-kit/pull/2606)
+- [#2612: Bump express-session from 1.18.2 to 1.19.0](https://github.com/alphagov/govuk-prototype-kit/pull/2612)
+- [#2613: Bump sass from 1.89.2 to 1.103.1](https://github.com/alphagov/govuk-prototype-kit/pull/2613)
+- [#2614: Bump fs-extra from 11.2.0 to 11.4.0](https://github.com/alphagov/govuk-prototype-kit/pull/2614)
+- [#2637: Remove ansi-colors](https://github.com/alphagov/govuk-prototype-kit/pull/2637)
+- [#2682: Update GOV.UK Frontend to version 6 in the management UI](https://github.com/alphagov/govuk-prototype-kit/pull/2682)
+
+## 13.20.4
+
+### Fixes
+
+- [#2563: Bump Immutable to 3.8.4 & 5.1.9](https://github.com/alphagov/govuk-prototype-kit/pull/2563)
+- [#2564: Remove `marked` from dependencies](https://github.com/alphagov/govuk-prototype-kit/pull/2564)
+- [#2564: Remove dependency on `del`](https://github.com/alphagov/govuk-prototype-kit/pull/2570)
+- [#2574: Use json and urlencoded middlewares from Express](https://github.com/alphagov/govuk-prototype-kit/pull/2574)
+- [#2569: Replace @inquirer/confirm with Node's built in readline](https://github.com/alphagov/govuk-prototype-kit/pull/2569)
+
+## 13.20.3
+
+### Fixes
+
+- [#2549: Update `axios`, `body-parser`, `brace-expansion` and `js-yaml`](https://github.com/alphagov/govuk-prototype-kit/pull/2549)
+- [#2554: Update `brace-expansion` and `socket.io-parser`](https://github.com/alphagov/govuk-prototype-kit/pull/2554)
+
+## 13.20.2
+
+### Fixes
+
+- [#2539: Remove dependency on `sync-request`](https://github.com/alphagov/govuk-prototype-kit/pull/2539)
+- [#2540: Remove dependency on `require-dir`](https://github.com/alphagov/govuk-prototype-kit/pull/2540)
+- [#2543: Update `qs`, `ws`, `body-parser`, `express`, `engine.io`, `engine.io-client` and `socket.io-adapter`](https://github.com/alphagov/govuk-prototype-kit/pull/2543)
+- [#2545: Remove usage data tracking](https://github.com/alphagov/govuk-prototype-kit/pull/2545)
+
+## 13.20.1
+
+### Fixes
+
+- [#2530: Replace uuid with Node's in-built UUID generator](https://github.com/alphagov/govuk-prototype-kit/pull/2530)
+- [#2533: Run `npm audit` and update packages](https://github.com/alphagov/govuk-prototype-kit/pull/2533)
+- [#2533: Run `npm audit` to update `ws` and other dependencies](https://github.com/alphagov/govuk-prototype-kit/pull/2536)
+
+## 13.20.0
+
+### New features
+
+When you install plugins using the 'Manage prototype' page or install other dependencies using the `npm` command:
+
+- npm scripts will no longer be run for the installed plugins or dependencies
+- you will not be able to install plugins or dependencies using Git references if you're using npm v11.10.0 or later
+
+This only applies to new prototypes created using `npx govuk-prototype-kit@latest create`.
+
+To protect existing prototypes, add the following lines to the `.npmrc` file in your prototype:
+
+```
+ignore-scripts=true
+allow-git=none
+```
+
+We've made these changes to help protect Prototype Kit users against [supply chain attacks](https://ico.org.uk/about-the-ico/research-reports-impact-and-evaluation/research-and-reports/learning-from-the-mistakes-of-others-a-retrospective-review/supply-chain-attacks/), where malicious code is included in a dependency.
+
+It's still possible for dependencies to execute malicious code. Make sure you only install dependencies from trusted sources.
+
+[#2519: Disable npm scripts and installing from git dependencies by default for new prototypes](https://github.com/alphagov/govuk-prototype-kit/pull/2519)
+
+### Fixes
+
+- [#2516: Update immutable](https://github.com/alphagov/govuk-prototype-kit/pull/2516)
+- [#2518: Only fetch plugin package info from NPM when needed](https://github.com/alphagov/govuk-prototype-kit/pull/2518) – thanks to @RichardBradley for reporting this issue and contributing a fix
+- [#2524: Update brace-expansion, path-to-regexp, picomatch, socket.io-parser, lodash and other dev dependencies](https://github.com/alphagov/govuk-prototype-kit/pull/2524)
+
+## 13.19.1
+
+### Fixes
+
+- [#2510: Update ajv and minimatch](https://github.com/alphagov/govuk-prototype-kit/pull/2510)
+
+## 13.19.0
+
+### New features
+
+- [#2502: Support GOV.UK Frontend v6.0](https://github.com/alphagov/govuk-prototype-kit/pull/2502)
+- [#2500: Add function to check range of plugin versions in Sass and Nunjucks](https://github.com/alphagov/govuk-prototype-kit/pull/2500)
+
+## 13.18.1
+
+### Fixes
+
+- [#2462: Update from inquirer 8.2.6 to @inquirer/confirm 5.1.15 to address a vulnerability in tmp](https://github.com/alphagov/govuk-prototype-kit/pull/2462)
+
+## 13.18.0
+
+### New features
+
+- [#2452: Update manage prototype header](https://github.com/alphagov/govuk-prototype-kit/pull/2452)
+- [#2451: Apply new brand to new prototypes](https://github.com/alphagov/govuk-prototype-kit/pull/2451)
+
 ## 13.17.0
 
 ### New features
@@ -651,7 +865,7 @@ If you're not using Nunjucks macros, remove the `tabindex` attribute from the er
 
 This change was introduced in [pull request #2491: Prevent error summary from being refocused after it has been initially focused on page load](https://github.com/alphagov/govuk-frontend/pull/2491).
 
-If you need help with the Prototype Kit, [contact the GOV.UK Prototype team](https://design-system.service.gov.uk/get-in-touch/).
+If you need help with the Prototype Kit, [contact the GOV.UK Prototype team](https://design-system.service.gov.uk/contact/).
 
 ## 12.0.0 (Breaking release)
 
@@ -691,7 +905,7 @@ This was added in [#1120: Preserve query string when redirecting POSTs to GETs](
 
 - [#1155: Replace `keypather` package with `lodash.get`](https://github.com/alphagov/govuk-prototype-kit/pull/1155)
 
-If you need help with the Prototype Kit, [contact the GOV.UK Prototype team](https://design-system.service.gov.uk/get-in-touch/).
+If you need help with the Prototype Kit, [contact the GOV.UK Prototype team](https://design-system.service.gov.uk/contact/).
 
 
 
@@ -734,7 +948,7 @@ We have updated the Notify client library to version 5.1.0. This may break exist
 
 ### Breaking change pull requests
 
-- [Pull request #925: Upgrade Notify client library from 4.7.2 to 5.1.0](https://github.com/alphagov/govuk-prototype-kit/pull/925). This may break existing prototypes which are using the Notify client. If you have any issues, please [contact the GOV.UK Prototype Kit team](https://design-system.service.gov.uk/get-in-touch/).
+- [Pull request #925: Upgrade Notify client library from 4.7.2 to 5.1.0](https://github.com/alphagov/govuk-prototype-kit/pull/925). This may break existing prototypes which are using the Notify client. If you have any issues, please [contact the GOV.UK Prototype Kit team](https://design-system.service.gov.uk/contact/).
 - [Pull request #1127: Update to Node 16 and drop support for Node 10](https://github.com/alphagov/govuk-prototype-kit/pull/1127)
 
 ### Fixes
@@ -996,7 +1210,7 @@ You must follow our [guidance on updating your version of the Prototype Kit](htt
 
 If you need help updating or installing the Prototype Kit, you can:
 
-- [contact the GOV.UK Design System team](https://design-system.service.gov.uk/get-in-touch/)
+- [contact the GOV.UK Design System team](https://design-system.service.gov.uk/contact/)
 - talk to a developer on your team
 
 ### Breaking changes

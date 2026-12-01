@@ -8,7 +8,7 @@ const {
   waitForApplication, restoreStarterFiles
 } = require('../../utils')
 
-const appViews = path.join(Cypress.env('projectFolder'), 'app', 'views')
+const appViews = path.join(Cypress.expose('projectFolder'), 'app', 'views')
 const templates = path.join(Cypress.config('fixturesFolder'), 'views')
 
 const questionTemplate = path.join(templates, 'question.html')
@@ -28,7 +28,7 @@ const dataOutputNjk = `
 const answer = 'Standing on my head'
 
 function clearData () {
-  cy.get('footer a[href*="/manage-prototype/clear-data"]').click()
+  cy.get('.govuk-footer a[href*="/manage-prototype/clear-data"]').click()
   cy.get('h1').should('contain.text', 'Clear session data')
   cy.get('button').should('contain.text', 'Clear the data').click()
   cy.get('main h1').should('contain.text', 'Data cleared')

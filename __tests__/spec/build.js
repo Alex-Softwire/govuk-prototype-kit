@@ -4,7 +4,6 @@
 const path = require('path')
 
 // npm dependencies
-const del = require('del')
 const fse = require('fs-extra')
 const fs = require('graceful-fs') // fs-extra uses graceful-fs, so we need to mock that instead of fs
 const sass = require('sass')
@@ -16,8 +15,17 @@ const testDir = path.join(mkdtempSync(), 'build')
 
 process.env.KIT_PROJECT_DIR = testDir
 
+// Use `doMock` so the mock is not hoisted
+// and `virtual` as the file does not exist
+jest.doMock(
+  path.join(testDir, 'package.json'),
+  () => ({}),
+  { virtual: true }
+)
+
 const { packageDir, projectDir } = require('../../lib/utils/paths')
 const { generateAssetsSync } = require('../../lib/build')
+const { setPackagesCache } = require('../../lib/plugins/packages')
 
 describe('the build pipeline', () => {
   describe('generate assets', () => {
@@ -43,13 +51,19 @@ describe('the build pipeline', () => {
 
       jest.spyOn(sass, 'compile').mockImplementation((css, options) => ({ css }))
 
+      setPackagesCache([{
+        packageName: 'available-installed-plugin',
+        installedVersion: '1.0.0',
+        pluginConfig: {}
+      }])
+
       generateAssetsSync()
     })
 
     afterAll(() => {
       jest.restoreAllMocks()
 
-      del([path.join('app', 'assets', 'test')])
+      fse.removeSync(path.join('app', 'assets', 'test'))
     })
 
     it('makes the plugins sass file', () => {
@@ -73,7 +87,10 @@ describe('the build pipeline', () => {
         quietDeps: true,
         loadPaths: [projectDir],
         sourceMap: true,
-        style: 'expanded'
+        style: 'expanded',
+        functions: expect.objectContaining({
+          'plugin-version-satisfies($plugin-name, $semver-range)': expect.any(Function)
+        })
       }
       expect(sass.compile).toHaveBeenCalledWith(
         expect.stringContaining(path.join(packageDir, 'lib', 'assets', 'sass', 'prototype.scss')),
